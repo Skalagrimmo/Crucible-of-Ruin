@@ -451,6 +451,12 @@ class GameEngine(
     val enemies = ArrayList<EnemyEntity>()
     var boss: BaseBoss = CrucibleChimeraBoss(5750f, 360f)
 
+    // Stage 11b (#77): the key/lock seam. [levelKeys] holds the layout's
+    // scattered keys, [heldKeys] the collected identities; a locked door
+    // opens on touch while its key is held and consumes it.
+    val levelKeys = ArrayList<LevelKey>()
+    val heldKeys = LinkedHashSet<String>()
+
     // Stage 9c (#62): sequential boss encounters. [boss] is the active fight;
     // [laterEncounters] queues the encounters behind it. [bossTriggerX] and
     // [bossTriggerMaxY] describe the active encounter's arming line,
@@ -566,6 +572,10 @@ class GameEngine(
         pickups.clear()
         enemies.clear()
         projectiles.clear()
+        // Stage 11b (#77): a fresh layout re-scatters the keys and empties
+        // the key ring.
+        levelKeys.clear()
+        heldKeys.clear()
 
         // Stage 7a (#51): adopt the layout's world bounds first so the fresh
         // grid is sized for the layout that is about to be rasterized into it.
@@ -577,6 +587,8 @@ class GameEngine(
         hazards.addAll(layout.hazards)
         breakables.addAll(layout.breakables)
         enemies.addAll(layout.enemies)
+        // Stage 11b (#77): a fresh layout scatters every key uncollected.
+        levelKeys.addAll(layout.keys)
         boss = layout.boss
         // Stage 9c (#62): install the encounter chain — the active fight's
         // arming line and factory plus the queue of encounters behind it.
@@ -910,6 +922,42 @@ class GameEngine(
                         trigger.x + trigger.w / 2f, trigger.y + trigger.h / 2f,
                         Color(0xFFFFD700), 24, 150f, 0.7f, 4f
                     )
+                }
+            }
+        }
+
+        // Stage 11b (#77): the key/lock seam. Keys are collected on touch and
+        // join the ring; a locked door opens on touch while its key is held
+        // and consumes it. Physics parks the player exactly at the bars, so
+        // the door probe is expanded 6px on every face.
+        if (!player.dead) {
+            for (key in levelKeys) {
+                if (key.collected) continue
+                if (aabbIntersects(
+                        key.x, key.y, key.w, key.h,
+                        player.x, player.y, player.w, player.h)
+                ) {
+                    key.collected = true
+                    heldKeys.add(key.keyId)
+                    audio.play("pickup")
+                    particles.spawn(key.x + key.w / 2f, key.y + key.h / 2f, Color(0xFFFFD700), 14, 120f, 0.5f, 3f)
+                }
+            }
+            for (index in platforms.indices) {
+                val platform = platforms[index]
+                val doorKeyId = platform.keyId ?: continue
+                if (platform.collision != PlatformCollision.SOLID) continue
+                if (doorKeyId !in heldKeys) continue
+                if (aabbIntersects(
+                        platform.x - 6f, platform.y - 6f, platform.w + 12f, platform.h + 12f,
+                        player.x, player.y, player.w, player.h)
+                ) {
+                    heldKeys.remove(doorKeyId)
+                    platforms[index] = platform.copy(collision = PlatformCollision.OPEN)
+                    // Stage 6b (#38): syncPlatform repaints just this platform's cells.
+                    levelGrid.syncPlatform(platforms[index], index)
+                    audio.play("checkpoint")
+                    particles.spawn(platform.x + platform.w / 2f, platform.y + platform.h / 2f, Color(0xFFFFD700), 24, 150f, 0.7f, 4f)
                 }
             }
         }

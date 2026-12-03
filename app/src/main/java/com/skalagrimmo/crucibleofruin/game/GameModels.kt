@@ -100,7 +100,10 @@ data class Platform(
     val motion: PlatformMotion? = null,
     // Stage 8a (#56): identifies which layout trigger unlocks this gate.
     // Null on every non-gate platform.
-    val gateId: String? = null
+    val gateId: String? = null,
+    // Stage 11b (#77): the key identity a locked door answers to. Null on
+    // every platform that is not a locked door.
+    val keyId: String? = null
 )
 
 /**
@@ -114,6 +117,20 @@ data class GateTrigger(
     val y: Float,
     val w: Float,
     val h: Float
+)
+
+/**
+ * Stage 11b (#77): a world key. Touching one collects it into the engine's
+ * key ring; a locked door whose keyId it answers consumes it on open. A
+ * fresh layout re-scatters every key uncollected.
+ */
+data class LevelKey(
+    val keyId: String,
+    val x: Float,
+    val y: Float,
+    val w: Float = 20f,
+    val h: Float = 20f,
+    var collected: Boolean = false
 )
 
 data class Hazard(

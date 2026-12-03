@@ -63,7 +63,6 @@ object AssetCache {
     lateinit var texCheckpointActive: ImageBitmap
     lateinit var texCheckpointInactive: ImageBitmap
 
-    @JvmField
     lateinit var texKey: ImageBitmap
 
     fun init() {

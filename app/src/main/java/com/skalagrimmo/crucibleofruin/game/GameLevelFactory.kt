@@ -34,6 +34,9 @@ internal data class GameLevelLayout(
     val height: Float = 540f,
     // Stage 8a (#56): rectangles that unlock the district's sealed shortcut gates.
     val gateTriggers: List<GateTrigger> = emptyList(),
+    // Stage 11b (#77): the world keys a fresh layout scatters. The default
+    // keeps every existing caller and test layout compatible.
+    val keys: List<LevelKey> = emptyList(),
     // Stage 9c (#62): the active encounter's arming line, its fresh-instance
     // factory, and the encounters queued behind it. The defaults keep the
     // legacy single-Chimera corridor for every existing caller and test layout.
@@ -219,6 +222,7 @@ internal object GameLevelFactory {
         val hazards = mutableListOf<Hazard>()
         val breakables = mutableListOf<BreakableUrn>()
         val enemies = mutableListOf<EnemyEntity>()
+        val keys = mutableListOf<LevelKey>()
 
         // --- SECTION 1: THE RUINED BASTION (x: 0 - 1900) ---
         platforms.add(Platform(0f, 460f, 600f, 80f, PlatformStyle.STONE))
@@ -511,6 +515,19 @@ internal object GameLevelFactory {
         breakables.add(BreakableUrn(5940f, 796f, dropType = "flask"))
         breakables.add(BreakableUrn(6110f, 976f, dropType = "flask"))
 
+        // Stage 11b (#77): the key/lock seam. The reliquary portcullis seals
+        // the Undercroft Halls gallery until its descent-floor key is held;
+        // the sanctum lock seals the Chimera arena above every approach jump,
+        // and its key waits in the keep pocket behind the sealed garrison
+        // gate — the rooftop route is the only way in.
+        platforms.add(Platform(3490f, 540f, 30f, 460f, PlatformStyle.IRON_GATE, PlatformCollision.SOLID, keyId = "reliquary_key"))
+        platforms.add(Platform(5240f, 80f, 30f, 350f, PlatformStyle.IRON_GATE, PlatformCollision.SOLID, keyId = "sanctum_key"))
+
+        // The keys: the reliquary key on the descent floor beneath the
+        // lurking shadow, the sanctum key in the keep pocket beneath the golem.
+        keys.add(LevelKey("reliquary_key", 3300f, 980f))
+        keys.add(LevelKey("sanctum_key", 6060f, 980f))
+
         return GameLevelLayout(
             platforms = platforms,
             hazards = hazards,
@@ -533,7 +550,9 @@ internal object GameLevelFactory {
             // unlocks the sealed keep gate — the #11 shortcut semantics.
             gateTriggers = listOf(
                 GateTrigger(gateId = "garrison_gate", x = 5800f, y = 540f, w = 80f, h = 140f)
-            )
+            ),
+            // Stage 11b (#77): the key/lock seam travels with the layout.
+            keys = keys
         )
     }
 }
