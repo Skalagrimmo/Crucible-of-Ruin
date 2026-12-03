@@ -258,6 +258,11 @@
        <property name="style" type="string" value="STONE"/>
       </properties>
     </object>
+    <object id="313" name="platform_313" type="" x="3980" y="1000" width="20" height="80">
+      <properties>
+       <property name="style" type="string" value="STONE"/>
+      </properties>
+    </object>
     <object id="38" name="platform_38" type="" x="3560" y="890" width="110" height="20">
       <properties>
        <property name="style" type="string" value="IRON_GIRDER"/>

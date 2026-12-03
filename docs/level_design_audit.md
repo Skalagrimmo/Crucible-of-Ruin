@@ -97,5 +97,6 @@ inside 11a's scope:
    hazard fills the pit, and the walking line stays clean. Every hazard is
    a hole to jump, not a patch to brush.
 
-Counts after the hotfix: platforms 65 -> 77 (four floors split into 12
+Counts after the hotfix: platforms 65 -> 78 (four floors split into 13
 pieces), hazards 13 (lowered into the pits), enemies 20, urns 17, rooms 15.
+The live TMX asset carries the same 78 platform objects in the same order.

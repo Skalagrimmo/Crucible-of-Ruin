@@ -77,8 +77,8 @@ class GameLevelLayoutTest {
         // Stage 11a (#77): three anti-skip barriers add 8 platforms (3 walls
         // plus 5 ledges), 2 cherub guards, and 3 wall-cap urns.
         // Stage 11a hotfix: the lower districts' hazard pits split four flat
-        // floors into 12 platform pieces (+12).
-        assertEquals("Unexpected number of platforms", 77, engine.platforms.size)
+        // floors into 13 platform pieces (+13).
+        assertEquals("Unexpected number of platforms", 78, engine.platforms.size)
         assertEquals("Unexpected number of hazards", 13, engine.hazards.size)
         assertEquals("Unexpected number of enemies", 20, engine.enemies.size)
         assertEquals("Unexpected number of breakable urns", 17, engine.breakables.size)
