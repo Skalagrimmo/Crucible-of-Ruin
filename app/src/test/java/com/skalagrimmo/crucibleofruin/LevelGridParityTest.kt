@@ -281,6 +281,9 @@ class LevelGridParityTest {
     fun openGatesLetThePlayerWalkIntoTheArenaPastTheBossTrigger() {
         val engine = GameEngine()
         engine.enemies.clear()
+        // Stage 11b (#77): the sanctum lock seals the approach; the walker
+        // carries its key so the arena walk stays a gate test, not a lock test.
+        engine.heldKeys.add("sanctum_key")
         engine.player.x = 5200f
         engine.player.y = 386f
         engine.player.vx = 0f
