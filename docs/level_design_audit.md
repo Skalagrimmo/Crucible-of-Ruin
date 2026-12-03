@@ -80,3 +80,23 @@ directions, and LevelReachabilityTest passes unchanged.
   short-loop structure, detour rewards.
 - **11d — combat balance:** flyer pressure (cherub patrol bands vs the
   new climbs), status-effect tuning, boss numbers from device playtests.
+
+## Playtest hotfix (Stage 11a follow-up, December 2026)
+
+Device feedback after the 11a merge surfaced two blemishes; both are fixed
+inside 11a's scope:
+
+1. Checkpoint overlap: the Section 2 checkpoint marker (x 1980) visually
+   overlapped the ramparts return ledge (x 1940-2030, band y 310-330). The
+   checkpoint moves to x 2100 — still on the laboratories floor, clear of
+   the ledge band.
+2. Flat floor hazards in the lower districts: the Undercroft and Garrison
+   hazards (landing spikes, halls acid strip, vault spikes, four street
+   pools) sat flush on the walking line. Each hazard now sits in a recessed
+   pit — the floor splits around a lowered cell (pit floor 40 px down), the
+   hazard fills the pit, and the walking line stays clean. Every hazard is
+   a hole to jump, not a patch to brush.
+
+Counts after the hotfix: platforms 65 -> 78 (four floors split into 13
+pieces), hazards 13 (lowered into the pits), enemies 20, urns 17, rooms 15.
+The live TMX asset carries the same 78 platform objects in the same order.

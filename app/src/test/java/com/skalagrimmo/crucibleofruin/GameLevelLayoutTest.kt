@@ -76,7 +76,9 @@ class GameLevelLayoutTest {
         // health urn, and clears the yard's regular garrison for the golem.
         // Stage 11a (#77): three anti-skip barriers add 8 platforms (3 walls
         // plus 5 ledges), 2 cherub guards, and 3 wall-cap urns.
-        assertEquals("Unexpected number of platforms", 65, engine.platforms.size)
+        // Stage 11a hotfix: the lower districts' hazard pits split four flat
+        // floors into 13 platform pieces (+13).
+        assertEquals("Unexpected number of platforms", 78, engine.platforms.size)
         assertEquals("Unexpected number of hazards", 13, engine.hazards.size)
         assertEquals("Unexpected number of enemies", 20, engine.enemies.size)
         assertEquals("Unexpected number of breakable urns", 17, engine.breakables.size)
@@ -109,7 +111,8 @@ class GameLevelLayoutTest {
         )
         assertTrue(
             "The Undercroft Halls floor must exist one corridor below the gallery",
-            engine.platforms.contains(Platform(3500f, 1000f, 500f, 80f, PlatformStyle.STONE))
+            engine.platforms.contains(Platform(3500f, 1000f, 400f, 80f, PlatformStyle.STONE)) &&
+                engine.platforms.contains(Platform(3900f, 1040f, 80f, 40f, PlatformStyle.STONE))
         )
         assertTrue(
             "The shaft lift must ride the shaft upward from its base",
@@ -148,8 +151,9 @@ class GameLevelLayoutTest {
             }
         )
         assertTrue(
-            "The district street must bridge the vault into the keep",
-            engine.platforms.contains(Platform(4360f, 1000f, 1840f, 80f, PlatformStyle.STONE))
+            "The district street must bridge the vault into the keep (with hazard pits)",
+            engine.platforms.contains(Platform(4360f, 1000f, 590f, 80f, PlatformStyle.STONE)) &&
+                engine.platforms.contains(Platform(5540f, 1000f, 620f, 80f, PlatformStyle.STONE))
         )
         assertTrue(
             "The keep gate must start sealed",

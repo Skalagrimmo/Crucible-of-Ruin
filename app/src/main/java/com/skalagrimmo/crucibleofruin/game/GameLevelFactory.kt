@@ -389,31 +389,39 @@ internal object GameLevelFactory {
             )
         )
 
-        // Sunken Descent: the landing under the shaft, spike teeth near the wall,
-        // a lurker patrolling beside the lift's doorstep.
-        platforms.add(Platform(3100f, 1000f, 400f, 80f, PlatformStyle.STONE))
-        hazards.add(Hazard(3120f, 980f, 60f, 20f, HazardType.SPIKES))
+        // Sunken Descent: the landing under the shaft, a lurker patrolling
+        // beside the lift's doorstep. The wall-side spike teeth sit in a
+        // recessed pit, so the landing itself stays clean and the hazard is
+        // a hole to jump, not a flat patch on the walking line.
+        platforms.add(Platform(3100f, 1000f, 20f, 80f, PlatformStyle.STONE))
+        platforms.add(Platform(3120f, 1040f, 60f, 40f, PlatformStyle.STONE))
+        platforms.add(Platform(3180f, 1000f, 320f, 80f, PlatformStyle.STONE))
+        hazards.add(Hazard(3120f, 1020f, 60f, 20f, HazardType.SPIKES))
         enemies.add(EnemyEntity(3250f, 964f, EnemyArchetype.LURKER, 60f))
         breakables.add(BreakableUrn(3470f, 976f, dropType = "flask"))
 
         // Undercroft Halls: a zigzag girder climb toward a ledge under the
         // corridor's ceiling, a cherub haunting the climb, and a cultist
-        // holding the vault door behind an acid strip.
-        platforms.add(Platform(3500f, 1000f, 500f, 80f, PlatformStyle.STONE))
+        // holding the vault door behind a recessed acid pit.
+        platforms.add(Platform(3500f, 1000f, 400f, 80f, PlatformStyle.STONE))
+        platforms.add(Platform(3900f, 1040f, 80f, 40f, PlatformStyle.STONE))
+        platforms.add(Platform(3980f, 1000f, 20f, 80f, PlatformStyle.STONE))
         platforms.add(Platform(3560f, 890f, 110f, 20f, PlatformStyle.IRON_GIRDER, PlatformCollision.ONE_WAY))
         platforms.add(Platform(3720f, 780f, 110f, 20f, PlatformStyle.IRON_GIRDER, PlatformCollision.ONE_WAY))
         platforms.add(Platform(3560f, 670f, 110f, 20f, PlatformStyle.IRON_GIRDER, PlatformCollision.ONE_WAY))
         platforms.add(Platform(3780f, 600f, 120f, 20f, PlatformStyle.STONE_LEDGE, PlatformCollision.ONE_WAY))
-        hazards.add(Hazard(3900f, 970f, 80f, 30f, HazardType.ACID))
+        hazards.add(Hazard(3900f, 1010f, 80f, 30f, HazardType.ACID))
         enemies.add(EnemyEntity(3700f, 700f, EnemyArchetype.CHERUB, 120f))
         enemies.add(EnemyEntity(3860f, 958f, EnemyArchetype.CULTIST, 0f))
         breakables.add(BreakableUrn(3820f, 576f, dropType = "health"))
 
-        // Reliquary Vault: the district's treasure room — spike teeth at the
-        // door, a golem guardian, and a perch with the vault's hoard.
-        platforms.add(Platform(4000f, 1000f, 360f, 80f, PlatformStyle.STONE))
+        // Reliquary Vault: the district's treasure room — spike teeth in a
+        // pit at the door, a golem guardian, and a perch with the hoard.
+        platforms.add(Platform(4000f, 1000f, 40f, 80f, PlatformStyle.STONE))
+        platforms.add(Platform(4040f, 1040f, 60f, 40f, PlatformStyle.STONE))
+        platforms.add(Platform(4100f, 1000f, 260f, 80f, PlatformStyle.STONE))
         platforms.add(Platform(4150f, 890f, 100f, 20f, PlatformStyle.IRON_GIRDER, PlatformCollision.ONE_WAY))
-        hazards.add(Hazard(4040f, 980f, 60f, 20f, HazardType.SPIKES))
+        hazards.add(Hazard(4040f, 1020f, 60f, 20f, HazardType.SPIKES))
         enemies.add(EnemyEntity(4200f, 946f, EnemyArchetype.GOLEM, 90f))
         breakables.add(BreakableUrn(4180f, 866f, dropType = "flask"))
         breakables.add(BreakableUrn(4290f, 976f, dropType = "health"))
@@ -430,8 +438,17 @@ internal object GameLevelFactory {
         // through the same shaft the player dropped through.
 
         // The district street: bridges the Reliquary Vault's floor (same top,
-        // 1000) all the way to the world's right edge.
-        platforms.add(Platform(4360f, 1000f, 1840f, 80f, PlatformStyle.STONE))
+        // 1000) all the way to the world's right edge. The street floor is
+        // split around four recessed hazard pits — the walking line between
+        // the fortress blocks stays clean.
+        platforms.add(Platform(4360f, 1000f, 590f, 80f, PlatformStyle.STONE))
+        platforms.add(Platform(4950f, 1040f, 80f, 40f, PlatformStyle.STONE))
+        platforms.add(Platform(5030f, 1000f, 180f, 80f, PlatformStyle.STONE))
+        platforms.add(Platform(5210f, 1040f, 60f, 40f, PlatformStyle.STONE))
+        platforms.add(Platform(5270f, 1000f, 200f, 80f, PlatformStyle.STONE))
+        platforms.add(Platform(5470f, 1040f, 70f, 40f, PlatformStyle.STONE))
+        platforms.add(Platform(5540f, 1000f, 620f, 80f, PlatformStyle.STONE))
+        platforms.add(Platform(6160f, 1040f, 40f, 40f, PlatformStyle.STONE))
 
         // The stair return: a stacked one-way climb under the shaft — the
         // same pass-through pattern as the Undercroft's girder climb. The top
@@ -471,11 +488,13 @@ internal object GameLevelFactory {
         platforms.add(Platform(5660f, 590f, 120f, 20f, PlatformStyle.IRON_GIRDER, PlatformCollision.ONE_WAY))
         platforms.add(Platform(5800f, 670f, 120f, 20f, PlatformStyle.STONE_LEDGE, PlatformCollision.ONE_WAY))
 
-        // Street hazards: acid pools and spike teeth between the blocks.
-        hazards.add(Hazard(4950f, 980f, 80f, 20f, HazardType.ACID))
-        hazards.add(Hazard(5210f, 980f, 60f, 20f, HazardType.SPIKES))
-        hazards.add(Hazard(5470f, 980f, 70f, 20f, HazardType.ACID))
-        hazards.add(Hazard(6160f, 980f, 40f, 20f, HazardType.SPIKES))
+        // Street hazards: acid pools and spike teeth recessed into the
+        // street's pits — every hazard is a hole to jump, not a flat patch
+        // flush with the walking line.
+        hazards.add(Hazard(4950f, 1020f, 80f, 20f, HazardType.ACID))
+        hazards.add(Hazard(5210f, 1020f, 60f, 20f, HazardType.SPIKES))
+        hazards.add(Hazard(5470f, 1020f, 70f, 20f, HazardType.ACID))
+        hazards.add(Hazard(6160f, 1020f, 40f, 20f, HazardType.SPIKES))
 
         // The garrison watch: a lurker by the stair's doorstep, cherubs
         // haunting the rooftops, a cultist holding the gate's street, and a

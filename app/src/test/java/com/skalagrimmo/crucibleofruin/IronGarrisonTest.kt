@@ -55,7 +55,8 @@ class IronGarrisonTest {
         )
         assertTrue(
             "The district street must run the full width below the approach",
-            engine.platforms.contains(Platform(4360f, 1000f, 1840f, 80f, PlatformStyle.STONE))
+            engine.platforms.contains(Platform(4360f, 1000f, 590f, 80f, PlatformStyle.STONE)) &&
+                engine.platforms.contains(Platform(5540f, 1000f, 620f, 80f, PlatformStyle.STONE))
         )
     }
 
