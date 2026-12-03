@@ -104,6 +104,31 @@ class FullLevelTmxParityTest {
     }
 
     @Test
+    fun fullWorldTmxMatchesTheFactoryKeysKeyForKey() {
+        val section = loadFullTmxSection()
+        val layout = GameLevelFactory.create()
+        assertEquals(layout.keys.size, section.keys.size)
+        for (index in layout.keys.indices) {
+            assertEquals("key id at " + index, layout.keys[index].keyId, section.keys[index].keyId)
+            assertEquals("key x at " + index, layout.keys[index].x, section.keys[index].x, 0f)
+            assertEquals("key y at " + index, layout.keys[index].y, section.keys[index].y, 0f)
+            assertEquals("key w at " + index, layout.keys[index].w, section.keys[index].w, 0f)
+            assertEquals("key h at " + index, layout.keys[index].h, section.keys[index].h, 0f)
+        }
+    }
+
+    @Test
+    fun fullWorldTmxMatchesTheFactoryLockedGatesGateForGate() {
+        val section = loadFullTmxSection()
+        val layout = GameLevelFactory.create()
+        assertEquals(
+            "The locked doors must be semantic twins",
+            layout.platforms.filter { it.keyId != null },
+            section.platforms.filter { it.keyId != null }
+        )
+    }
+
+    @Test
     fun fullWorldTmxMatchesTheFactoryEncounterChain() {
         val section = loadFullTmxSection()
         val layout = GameLevelFactory.create()

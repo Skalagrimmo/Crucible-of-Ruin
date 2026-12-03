@@ -25,9 +25,11 @@ import org.robolectric.annotation.Config
 @Config(sdk = [36])
 class LevelReachabilityTest {
 
-    /** Standable surfaces: every platform except the boss-arena gate doors. */
+    /** Standable surfaces: every platform except the gate doors — the boss-arena
+ * seals and the Stage 11b key-locked portcullises, whose tops are meant to be
+ * unreachable. */
     private fun standables(engine: GameEngine): List<Platform> =
-        engine.platforms.filter { it.style != PlatformStyle.BOSS_GATE }
+        engine.platforms.filter { it.style != PlatformStyle.BOSS_GATE && it.keyId == null }
 
     /** The platform a player standing at (x, feetY) would rest on. */
     private fun supportAt(x: Float, feetY: Float, platforms: List<Platform>): Platform? =

@@ -78,10 +78,13 @@ class GameLevelLayoutTest {
         // plus 5 ledges), 2 cherub guards, and 3 wall-cap urns.
         // Stage 11a hotfix: the lower districts' hazard pits split four flat
         // floors into 13 platform pieces (+13).
-        assertEquals("Unexpected number of platforms", 78, engine.platforms.size)
+        // Stage 11b (#77): the traversal gates add 2 locked doors (the
+        // reliquary portcullis and the sanctum lock) and 2 world keys (+2).
+        assertEquals("Unexpected number of platforms", 80, engine.platforms.size)
         assertEquals("Unexpected number of hazards", 13, engine.hazards.size)
         assertEquals("Unexpected number of enemies", 20, engine.enemies.size)
         assertEquals("Unexpected number of breakable urns", 17, engine.breakables.size)
+        assertEquals("Unexpected number of world keys", 2, engine.levelKeys.size)
         // Stage 6d (#38) + Stage 7b (#51) + Stage 8b (#56): nine corridor
         // rooms plus three Undercroft rooms plus three Iron Garrison rooms.
         assertEquals("Unexpected number of rooms", 15, engine.roomGraph.rooms.size)
