@@ -144,8 +144,11 @@ class SiegeGolemEncounterTest {
             }
         )
 
-        // Walk the corridor into the Grand Sanctum: crossing 5340 arms the Chimera.
+        // Walk the corridor into the Grand Sanctum: crossing 5340 arms the
+        // Chimera. Stage 11b (#77): the sanctum lock seals the approach, so
+        // the walker carries its key.
         engine.enemies.forEach { it.dead = true }
+        engine.heldKeys.add("sanctum_key")
         engine.player.x = 5100f
         engine.player.y = 430f - engine.player.h
         engine.player.vx = 0f

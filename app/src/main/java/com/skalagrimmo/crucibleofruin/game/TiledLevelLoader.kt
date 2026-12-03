@@ -30,7 +30,9 @@ internal data class TiledLevelSection(
     // shipped prototype section and all existing callers keep loading.
     val rooms: List<LevelRoom> = emptyList(),
     val gateTriggers: List<GateTrigger> = emptyList(),
-    val bossEncounters: List<TiledBossEncounter> = emptyList()
+    val bossEncounters: List<TiledBossEncounter> = emptyList(),
+    // Stage 11b (#77): the Keys layer. Duplicate keyIds fail fast.
+    val keys: List<LevelKey> = emptyList()
 )
 
 /**
@@ -90,7 +92,10 @@ internal object TiledLevelLoader {
                 motion = obj.optionalMotion(),
                 // Stage 10a (#69): sealed shortcut gates carry the trigger
                 // identity that unlocks them.
-                gateId = obj.optionalProperty("gateId")?.trim()?.takeIf { it.isNotEmpty() }
+                gateId = obj.optionalProperty("gateId")?.trim()?.takeIf { it.isNotEmpty() },
+                // Stage 11b (#77): a locked door carries the key identity
+                // that opens it.
+                keyId = obj.optionalProperty("keyId")?.trim()?.takeIf { it.isNotEmpty() }
             )
         }
         val hazards = objectsInLayer(document, "Hazards").map { obj ->
@@ -153,6 +158,22 @@ internal object TiledLevelLoader {
             )
         }
 
+        // Stage 11b (#77): the Keys layer. Duplicate keyIds fail fast — a
+        // broken key/lock pairing must never reach the engine.
+        val keys = objectsInLayer(document, "Keys").map { obj ->
+            LevelKey(
+                keyId = obj.requiredProperty("keyId").trim(),
+                x = obj.floatAttribute("x"),
+                y = obj.floatAttribute("y"),
+                w = obj.floatAttribute("width"),
+                h = obj.floatAttribute("height")
+            )
+        }
+        val duplicatedKey = keys.groupBy { it.keyId }.filterValues { it.size > 1 }.keys.firstOrNull()
+        require(duplicatedKey == null) {
+            "Duplicate keyId '" + duplicatedKey + "' in the Keys layer"
+        }
+
         return TiledLevelSection(
             platforms = platforms,
             hazards = hazards,
@@ -163,7 +184,8 @@ internal object TiledLevelLoader {
             height = mapBounds(map, "levelHeight", 540f),
             rooms = rooms,
             gateTriggers = gateTriggers,
-            bossEncounters = bossEncounters
+            bossEncounters = bossEncounters,
+            keys = keys
         )
     }
 

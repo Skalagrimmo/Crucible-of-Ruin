@@ -26,6 +26,9 @@ class BossGateEncounterTest {
     private fun walkRightIntoTheArena(engine: GameEngine) {
         // Isolate traversal: neutralize the enemies on the approach stretch.
         engine.enemies.forEach { it.dead = true }
+        // Stage 11b (#77): the sanctum lock opens for a key-holder — grant
+        // the keep key so the walk still reaches the arena trigger.
+        engine.heldKeys.add("sanctum_key")
         // Start standing on the section-three approach floor (x: 5070..5270, top y=430).
         // Starting further left (e.g. x=5000) hovers over the acid gap and falls into the pit.
         engine.player.x = 5100f

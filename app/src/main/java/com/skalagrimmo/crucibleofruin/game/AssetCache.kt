@@ -63,6 +63,8 @@ object AssetCache {
     lateinit var texCheckpointActive: ImageBitmap
     lateinit var texCheckpointInactive: ImageBitmap
 
+    lateinit var texKey: ImageBitmap
+
     fun init() {
         if (isInitialized) return
         isInitialized = true
@@ -328,6 +330,16 @@ object AssetCache {
             canvas.drawRect(0f, 0f, 24f, 8f, paint)
             paint.color = Color(0xFF223830)
             canvas.drawCircle(Offset(12f, 20f), 4f, paint)
+        }
+
+        // Stage 11b (#77): a brass world key — bow, shaft, and two teeth.
+        texKey = renderBitmap(20, 20) { canvas ->
+            paint.color = Color(0xFFFFD700)
+            canvas.drawCircle(Offset(7f, 7f), 6f, paint)
+            canvas.drawRect(11f, 8f, 19f, 12f, paint)
+            canvas.drawRect(15f, 12f, 18f, 16f, paint)
+            paint.color = Color(0xFF3A2D48)
+            canvas.drawCircle(Offset(7f, 7f), 2.5f, paint)
         }
     }
 

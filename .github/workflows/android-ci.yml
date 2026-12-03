@@ -35,7 +35,7 @@ jobs:
         if: failure()
         shell: bash
         run: |
-          marks=$(grep -E "FAILED|AssertionError|failed:|^e: |e: file|error: |Execution failed|There were failing tests|BUILD FAILED" build-output.log | sort -u | head -45 || true)
+          marks=$(grep -E "FAILED|AssertionError|failed:|^e: |e: file|error: |Execution failed|There were failing tests|BUILD FAILED|Executor|Exception|Caused by|What went wrong|exit value|initializationError" build-output.log | sort -u | head -45 || true)
           if [ -n "$marks" ]; then
             while IFS= read -r line; do
               printf '::error::%s\n' "$(printf '%s' "$line" | cut -c1-230 | tr ':' ' ')"

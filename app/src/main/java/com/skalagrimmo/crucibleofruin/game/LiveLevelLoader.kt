@@ -35,6 +35,13 @@ internal object LiveLevelLoader {
         require(section.bossEncounters.isNotEmpty()) {
             "The live level TMX declares no boss encounters"
         }
+        // Stage 11b (#77): every locked gate must have a matching key in the
+        // Keys layer — a gate whose key never spawned would seal the run shut.
+        val gateKeyIds = section.platforms.mapNotNull { it.keyId }.toSet()
+        val keyIds = section.keys.map { it.keyId }.toSet()
+        require(gateKeyIds == keyIds) {
+            "Locked gates and the Keys layer must declare the same keyIds"
+        }
         val first = section.bossEncounters.first()
         return GameLevelLayout(
             platforms = section.platforms,
@@ -55,7 +62,8 @@ internal object LiveLevelLoader {
             rooms = section.rooms,
             width = section.width,
             height = section.height,
-            gateTriggers = section.gateTriggers
+            gateTriggers = section.gateTriggers,
+            keys = section.keys
         )
     }
 

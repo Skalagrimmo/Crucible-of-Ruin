@@ -175,6 +175,15 @@ object GameRenderer {
                 drawImage(tex, topLeft = Offset(cx - 12f, cy - 38f))
             }
 
+            // 4b. Level keys (Stage 11b #77): a gentle hover bob marks them
+            // as pickups, not decoration.
+            for (key in engine.levelKeys) {
+                if (key.collected) continue
+                if (key.x + 30f < camX || key.x - 30f > camX + 960f) continue
+                val bob = sin(engine.timeElapsed * 3f) * 3f
+                drawImage(AssetCache.texKey, topLeft = Offset(key.x - camX, key.y - camY + bob))
+            }
+
             // 5. Breakables (Pre-loaded texture)
             for (b in engine.breakables) {
                 if (!b.dead && b.x + b.w >= camX && b.x <= camX + 960f) {

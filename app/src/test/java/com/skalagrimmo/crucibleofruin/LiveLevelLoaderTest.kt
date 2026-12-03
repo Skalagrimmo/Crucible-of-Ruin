@@ -37,10 +37,11 @@ class LiveLevelLoaderTest {
     @Test
     fun liveTmxResolvesIntoTheEngineLayout() {
         val layout = loadLiveLayout()
-        assertEquals(78, layout.platforms.size)
+        assertEquals(80, layout.platforms.size)
         assertEquals(13, layout.hazards.size)
         assertEquals(20, layout.enemies.size)
         assertEquals(17, layout.breakables.size)
+        assertEquals(2, layout.keys.size)
         assertEquals(15, layout.rooms.size)
         assertEquals(1, layout.gateTriggers.size)
         assertEquals(6200f, layout.width, 0f)
@@ -99,7 +100,7 @@ class LiveLevelLoaderTest {
         }
         assertEquals(6200f, engine.levelWidth, 0f)
         assertEquals(1080f, engine.levelHeight, 0f)
-        assertEquals(78, engine.platforms.size)
+        assertEquals(80, engine.platforms.size)
         assertEquals(20, engine.enemies.size)
         assertTrue(engine.boss is SiegeGolemBoss)
     }
