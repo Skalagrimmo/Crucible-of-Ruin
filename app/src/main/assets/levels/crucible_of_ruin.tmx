@@ -409,6 +409,20 @@
        <property name="style" type="string" value="STONE_LEDGE"/>
       </properties>
     </object>
+    <object id="400" name="door_reliquary" type="" x="3490" y="540" width="30" height="460">
+      <properties>
+       <property name="style" type="string" value="IRON_GATE"/>
+       <property name="collision" type="string" value="SOLID"/>
+       <property name="keyId" type="string" value="reliquary_key"/>
+      </properties>
+    </object>
+    <object id="401" name="door_sanctum" type="" x="5240" y="80" width="30" height="350">
+      <properties>
+       <property name="style" type="string" value="IRON_GATE"/>
+       <property name="collision" type="string" value="SOLID"/>
+       <property name="keyId" type="string" value="sanctum_key"/>
+      </properties>
+    </object>
   </objectgroup>
   <objectgroup id="154" name="Hazards">
     <object id="58" name="hazard_1" type="" x="600" y="500" width="80" height="40">
@@ -683,6 +697,18 @@
     <object id="102" name="urn_14" type="" x="6110" y="976" width="24" height="24">
       <properties>
        <property name="dropType" type="string" value="flask"/>
+      </properties>
+    </object>
+  </objectgroup>
+  <objectgroup id="166" name="Keys">
+    <object id="402" name="key_reliquary" type="" x="3300" y="980" width="20" height="20">
+      <properties>
+       <property name="keyId" type="string" value="reliquary_key"/>
+      </properties>
+    </object>
+    <object id="403" name="key_sanctum" type="" x="6060" y="980" width="20" height="20">
+      <properties>
+       <property name="keyId" type="string" value="sanctum_key"/>
       </properties>
     </object>
   </objectgroup>
