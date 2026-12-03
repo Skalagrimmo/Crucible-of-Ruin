@@ -39,7 +39,7 @@ class Stage11bGatingTest {
         )
 
         // Stand on the descent floor left of the door and walk right.
-        engine.player.x = 3420f
+        engine.player.x = 3400f
         engine.player.y = 1000f - 44f
         engine.inputRight = true
         repeat(150) { engine.update(1f / 60f) }
@@ -74,7 +74,7 @@ class Stage11bGatingTest {
         engine.enemies.forEach { it.dead = true }
 
         engine.heldKeys.add("reliquary_key")
-        engine.player.x = 3420f
+        engine.player.x = 3400f
         engine.player.y = 1000f - 44f
         engine.inputRight = true
         var frames = 0

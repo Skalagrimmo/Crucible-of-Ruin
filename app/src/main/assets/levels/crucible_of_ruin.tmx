@@ -409,7 +409,7 @@
        <property name="style" type="string" value="STONE_LEDGE"/>
       </properties>
     </object>
-    <object id="400" name="door_reliquary" type="" x="3490" y="540" width="30" height="460">
+    <object id="400" name="door_reliquary" type="" x="3440" y="540" width="30" height="460">
       <properties>
        <property name="style" type="string" value="IRON_GATE"/>
        <property name="collision" type="string" value="SOLID"/>
@@ -919,13 +919,13 @@
        <property name="toRoomId" type="string" value="golem_gallery"/>
       </properties>
     </object>
-    <object id="137" name="door_sunken_descent_to_undercroft_halls" type="" x="3540" y="1000">
+    <object id="137" name="door_sunken_descent_to_undercroft_halls" type="" x="3500" y="1000">
       <properties>
        <property name="fromRoomId" type="string" value="sunken_descent"/>
        <property name="toRoomId" type="string" value="undercroft_halls"/>
       </properties>
     </object>
-    <object id="138" name="door_undercroft_halls_to_sunken_descent" type="" x="3540" y="1000">
+    <object id="138" name="door_undercroft_halls_to_sunken_descent" type="" x="3500" y="1000">
       <properties>
        <property name="fromRoomId" type="string" value="undercroft_halls"/>
        <property name="toRoomId" type="string" value="sunken_descent"/>

@@ -162,16 +162,16 @@ internal object GameLevelFactory {
             x = 3100f, y = 540f, w = 400f, h = 540f,
             doors = listOf(
                 RoomDoor(x = 3355f, y = 1000f, toRoomId = "golem_gallery"),
-                // Stage 11b (#77): the anchor steps right of the reliquary portcullis
-                // (3490-3520), so the hall door opens onto standable ground again.
-                RoomDoor(x = 3540f, y = 1000f, toRoomId = "undercroft_halls")
+                // Stage 11b (#77): the door anchor sits on the room seam (3500),
+                // inside both rooms; the portcullis stands just left (3440-3470).
+                RoomDoor(x = 3500f, y = 1000f, toRoomId = "undercroft_halls")
             )
         ),
         LevelRoom(
             id = "undercroft_halls", name = "The Undercroft Halls",
             x = 3500f, y = 540f, w = 500f, h = 540f,
             doors = listOf(
-                RoomDoor(x = 3540f, y = 1000f, toRoomId = "sunken_descent"),
+                RoomDoor(x = 3500f, y = 1000f, toRoomId = "sunken_descent"),
                 RoomDoor(x = 4000f, y = 1000f, toRoomId = "reliquary_vault")
             )
         ),
@@ -522,7 +522,7 @@ internal object GameLevelFactory {
         // the sanctum lock seals the Chimera arena above every approach jump,
         // and its key waits in the keep pocket behind the sealed garrison
         // gate — the rooftop route is the only way in.
-        platforms.add(Platform(3490f, 540f, 30f, 460f, PlatformStyle.IRON_GATE, PlatformCollision.SOLID, keyId = "reliquary_key"))
+        platforms.add(Platform(3440f, 540f, 30f, 460f, PlatformStyle.IRON_GATE, PlatformCollision.SOLID, keyId = "reliquary_key"))
         platforms.add(Platform(5230f, 80f, 30f, 350f, PlatformStyle.IRON_GATE, PlatformCollision.SOLID, keyId = "sanctum_key"))
 
         // The keys: the reliquary key on the descent floor beneath the
