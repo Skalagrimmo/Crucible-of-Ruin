@@ -233,12 +233,27 @@
        <property name="motionSpeed" type="string" value="110"/>
       </properties>
     </object>
-    <object id="36" name="platform_36" type="" x="3100" y="1000" width="400" height="80">
+    <object id="36" name="platform_36" type="" x="3100" y="1000" width="20" height="80">
       <properties>
        <property name="style" type="string" value="STONE"/>
       </properties>
     </object>
-    <object id="37" name="platform_37" type="" x="3500" y="1000" width="500" height="80">
+    <object id="301" name="platform_301" type="" x="3120" y="1040" width="60" height="40">
+      <properties>
+       <property name="style" type="string" value="STONE"/>
+      </properties>
+    </object>
+    <object id="302" name="platform_302" type="" x="3180" y="1000" width="320" height="80">
+      <properties>
+       <property name="style" type="string" value="STONE"/>
+      </properties>
+    </object>
+    <object id="37" name="platform_37" type="" x="3500" y="1000" width="400" height="80">
+      <properties>
+       <property name="style" type="string" value="STONE"/>
+      </properties>
+    </object>
+    <object id="303" name="platform_303" type="" x="3900" y="1040" width="80" height="40">
       <properties>
        <property name="style" type="string" value="STONE"/>
       </properties>
@@ -263,7 +278,17 @@
        <property name="style" type="string" value="STONE_LEDGE"/>
       </properties>
     </object>
-    <object id="42" name="platform_42" type="" x="4000" y="1000" width="360" height="80">
+    <object id="42" name="platform_42" type="" x="4000" y="1000" width="40" height="80">
+      <properties>
+       <property name="style" type="string" value="STONE"/>
+      </properties>
+    </object>
+    <object id="304" name="platform_304" type="" x="4040" y="1040" width="60" height="40">
+      <properties>
+       <property name="style" type="string" value="STONE"/>
+      </properties>
+    </object>
+    <object id="305" name="platform_305" type="" x="4100" y="1000" width="260" height="80">
       <properties>
        <property name="style" type="string" value="STONE"/>
       </properties>
@@ -273,7 +298,42 @@
        <property name="style" type="string" value="IRON_GIRDER"/>
       </properties>
     </object>
-    <object id="44" name="platform_44" type="" x="4360" y="1000" width="1840" height="80">
+    <object id="44" name="platform_44" type="" x="4360" y="1000" width="590" height="80">
+      <properties>
+       <property name="style" type="string" value="STONE"/>
+      </properties>
+    </object>
+    <object id="306" name="platform_306" type="" x="4950" y="1040" width="80" height="40">
+      <properties>
+       <property name="style" type="string" value="STONE"/>
+      </properties>
+    </object>
+    <object id="307" name="platform_307" type="" x="5030" y="1000" width="180" height="80">
+      <properties>
+       <property name="style" type="string" value="STONE"/>
+      </properties>
+    </object>
+    <object id="308" name="platform_308" type="" x="5210" y="1040" width="60" height="40">
+      <properties>
+       <property name="style" type="string" value="STONE"/>
+      </properties>
+    </object>
+    <object id="309" name="platform_309" type="" x="5270" y="1000" width="200" height="80">
+      <properties>
+       <property name="style" type="string" value="STONE"/>
+      </properties>
+    </object>
+    <object id="310" name="platform_310" type="" x="5470" y="1040" width="70" height="40">
+      <properties>
+       <property name="style" type="string" value="STONE"/>
+      </properties>
+    </object>
+    <object id="311" name="platform_311" type="" x="5540" y="1000" width="620" height="80">
+      <properties>
+       <property name="style" type="string" value="STONE"/>
+      </properties>
+    </object>
+    <object id="312" name="platform_312" type="" x="6160" y="1040" width="40" height="40">
       <properties>
        <property name="style" type="string" value="STONE"/>
       </properties>
@@ -376,37 +436,37 @@
        <property name="type" type="string" value="ACID"/>
       </properties>
     </object>
-    <object id="64" name="hazard_7" type="" x="3120" y="980" width="60" height="20">
+    <object id="64" name="hazard_7" type="" x="3120" y="1020" width="60" height="20">
       <properties>
        <property name="type" type="string" value="SPIKES"/>
       </properties>
     </object>
-    <object id="65" name="hazard_8" type="" x="3900" y="970" width="80" height="30">
+    <object id="65" name="hazard_8" type="" x="3900" y="1010" width="80" height="30">
       <properties>
        <property name="type" type="string" value="ACID"/>
       </properties>
     </object>
-    <object id="66" name="hazard_9" type="" x="4040" y="980" width="60" height="20">
+    <object id="66" name="hazard_9" type="" x="4040" y="1020" width="60" height="20">
       <properties>
        <property name="type" type="string" value="SPIKES"/>
       </properties>
     </object>
-    <object id="67" name="hazard_10" type="" x="4950" y="980" width="80" height="20">
+    <object id="67" name="hazard_10" type="" x="4950" y="1020" width="80" height="20">
       <properties>
        <property name="type" type="string" value="ACID"/>
       </properties>
     </object>
-    <object id="68" name="hazard_11" type="" x="5210" y="980" width="60" height="20">
+    <object id="68" name="hazard_11" type="" x="5210" y="1020" width="60" height="20">
       <properties>
        <property name="type" type="string" value="SPIKES"/>
       </properties>
     </object>
-    <object id="69" name="hazard_12" type="" x="5470" y="980" width="70" height="20">
+    <object id="69" name="hazard_12" type="" x="5470" y="1020" width="70" height="20">
       <properties>
        <property name="type" type="string" value="ACID"/>
       </properties>
     </object>
-    <object id="70" name="hazard_13" type="" x="6160" y="980" width="40" height="20">
+    <object id="70" name="hazard_13" type="" x="6160" y="1020" width="40" height="20">
       <properties>
        <property name="type" type="string" value="SPIKES"/>
       </properties>

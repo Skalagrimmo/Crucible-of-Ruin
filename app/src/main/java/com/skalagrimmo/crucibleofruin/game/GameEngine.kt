@@ -432,7 +432,9 @@ class GameEngine(
 
     val checkpoints = listOf(
         Checkpoint(0, 80f, 380f, "Section 1: Ruined Bastion", true),
-        Checkpoint(1, 1980f, 340f, "Section 2: Crucible Laboratories", false),
+        // Stage 11a hotfix: x 2100 clears the ramparts return ledge
+        // (x 1940-2030, band y 310-330) whose band overlapped the marker.
+        Checkpoint(1, 2100f, 340f, "Section 2: Crucible Laboratories", false),
         Checkpoint(2, 4400f, 340f, "Section 3: Sanctum Approach", false),
         // Stage 7b (#51): the Undercroft checkpoint — on the Halls floor, right
         // past the shaft landing and at the foot of the girder climb.
