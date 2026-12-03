@@ -162,14 +162,16 @@ internal object GameLevelFactory {
             x = 3100f, y = 540f, w = 400f, h = 540f,
             doors = listOf(
                 RoomDoor(x = 3355f, y = 1000f, toRoomId = "golem_gallery"),
-                RoomDoor(x = 3500f, y = 1000f, toRoomId = "undercroft_halls")
+                // Stage 11b (#77): the anchor steps right of the reliquary portcullis
+                // (3490-3520) so the hall door opens onto standable ground.
+                RoomDoor(x = 3540f, y = 1000f, toRoomId = "undercroft_halls")
             )
         ),
         LevelRoom(
             id = "undercroft_halls", name = "The Undercroft Halls",
             x = 3500f, y = 540f, w = 500f, h = 540f,
             doors = listOf(
-                RoomDoor(x = 3500f, y = 1000f, toRoomId = "sunken_descent"),
+                RoomDoor(x = 3540f, y = 1000f, toRoomId = "sunken_descent"),
                 RoomDoor(x = 4000f, y = 1000f, toRoomId = "reliquary_vault")
             )
         ),
